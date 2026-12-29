@@ -22,6 +22,7 @@ Rivetron is a space dedicated to building tools, systems, and experiences that e
 
 ## 🤝 Contact
 
+- Email: [team@rivetron.dev](mailto:team@rivetron.dev)
 - GitHub Organization: [@rivetron](https://github.com/rivetron)
 - Website: [rivetron.github.io](https://rivetron.github.io)
 
