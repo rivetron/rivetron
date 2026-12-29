@@ -12,8 +12,6 @@
 
 Rivetron is a space dedicated to building tools, systems, and experiences that empower developers and businesses. Our mission is to craft technology that's riveted together — built to hold, layer by layer, into meaningful and impactful solutions.
 
-We renamed from Kosha Nirman to Rivetron to move away from the old Sanskrit name toward something shorter and more direct — built the way old electronics brands were named, no translation required.
-
 ## 🚀 Features
 
 - 💻 **Open Source**: All our projects are open source by default
