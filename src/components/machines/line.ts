@@ -115,6 +115,8 @@ function item(look: Look) {
 	const plan = box(-half, -half, SIZE, SIZE, 5);
 	const holes: k.Plane[] = k.corners(plan, 8);
 	const mark = look === "violet" ? FLAGSHIP.mark : LOGO_MARK;
+	// Rivetron's mark fills more of its box, so it is drawn smaller to stay clear of the rivets
+	const size = look === "violet" ? 30 : 24;
 	// Two loose plates before the blow, one riveted plate after it
 	const raw =
 		t.solid(t.slab(plan, BELT + 1, 7, 5, 0.6), "mid", look) +
@@ -122,7 +124,7 @@ function item(look: Look) {
 		`<path class="hole" d="${holes.map(([x, y]) => k.ring(x, y, 2.6, BELT + 18, P, 16)).join("")}"/>`;
 	const made =
 		t.solid(t.slab(plan, BELT + 1, 12, 5, 0.8), "hi", look, t.seam(plan, BELT + 7, 5, "mid")) +
-		`<g transform="${k.topMatrix([-15, -15], BELT + 13, P)}"><path class="mark-${look}" transform="scale(.15)" d="${mark}"/></g>` +
+		`<g transform="${k.topMatrix([-size / 2, -size / 2], BELT + 13, P)}"><path class="mark-${look}" transform="scale(${size / 200})" d="${mark}"/></g>` +
 		holes.map(([x, y]) => t.dome([x, y, BELT + 13], 3.4)).join("");
 	return `<g data-part="item"><g data-part="raw">${raw}</g><g data-part="made">${made}</g></g>`;
 }

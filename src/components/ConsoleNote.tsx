@@ -4,18 +4,18 @@ import { useEffect } from "react";
 
 // The mark from public/logo.svg. Each character is two square pixels, one above the other.
 const LOGO = `
-            ▄█
-         ▄▄███
-      ▄▄██████
-   ▄▄█████████
- ▄██████▀▄██████
-▄█████▀ ▄███████
-█████▀ █▀▀▀█████
-████   ▄▄██████▀
-███  ▄████████▀
-██  ███████▀▀
-█▀ ████▀▀
-▀ ██▀▀
+     ▄▄████████████
+  ▄████████████████
+ ▄█████████████████
+▄██████████████████
+██████████████████▀
+█████████████████▀
+███████████████▀
+██████▀▀▀▀▀▀▀
+███▀    ▄▄▄▄▄▄▄
+█▀       ████████▄
+█        ▀█████████▄
+           ▀▀███████
 `;
 
 // The console leaves gaps between block characters, so the cells are filled from behind instead,
