@@ -14,17 +14,6 @@
 		"check:fix": "biome check --write .",
 		"prepare": "husky"
 	},
-	"lint-staged": {
-		"*.{js,ts,json}": [
-			"biome check --write --no-errors-on-unmatched"
-		]
-	},
-	"husky": {
-		"hooks": {
-			"pre-commit": "lint-staged",
-			"commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-		}
-	},
 	"engines": {
 		"node": ">=26"
 	},
@@ -32,14 +21,11 @@
 	"dependencies": {
 		"clsx": "^2.1.1",
 		"geist": "^1.10.0",
-		"motion": "^13.5.1",
 		"next": "16.5.3",
 		"next-themes": "^0.4.6",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
-		"rough-notation": "^0.5.1",
-		"tailwind-merge": "^3.7.3",
-		"tailwindcss-animate": "^1.0.7"
+		"tailwind-merge": "^3.7.3"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.12",
@@ -49,9 +35,7 @@
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
-		"globals": "^17.15.1",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.7.1",
 		"postcss": "^8.5.35",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^7.1.2"

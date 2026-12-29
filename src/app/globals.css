@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@plugin 'tailwindcss-animate';
-
 @custom-variant dark (&:is(.dark *));
 
 /* ─── Paper + Pixel, in ember (shared with tejastn10.com and workbench) ───
