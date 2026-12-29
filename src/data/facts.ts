@@ -43,6 +43,7 @@ const FACTS: { title: string; items: string[] }[] = [
 
 const LINKS = [
 	["Website", DATA.url],
+	["Email", `mailto:${DATA.email}`],
 	["GitHub organisation", DATA.github],
 	["All repositories", DATA.repositories],
 	...TOOLS.map((tool) => [`${tool.name}, source code`, tool.href]),
