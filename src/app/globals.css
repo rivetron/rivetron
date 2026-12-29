@@ -16,11 +16,9 @@
 	--font-pixel: var(--font-geist-pixel-square), "Geist Pixel Square", ui-monospace, monospace;
 
 	--color-border: hsl(var(--border));
-	--color-ring: hsl(var(--ring));
 	--color-background: hsl(var(--background));
 	--color-foreground: hsl(var(--foreground));
 	--color-card: hsl(var(--card));
-	--color-muted: hsl(var(--card));
 	--color-muted-foreground: hsl(var(--muted-foreground));
 	--color-ember: hsl(var(--ember));
 
@@ -266,12 +264,6 @@ html.js [data-reveal][data-in] {
 	}
 	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="up-right"] {
 		translate: 2px -2px;
-	}
-	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="right"] {
-		translate: 3px 0;
-	}
-	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="left"] {
-		translate: -3px 0;
 	}
 	:is(a, button, .group):is(:hover, :focus-visible) .arrow[data-dir="up"] {
 		translate: 0 -3px;
