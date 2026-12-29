@@ -27,7 +27,7 @@ export const TOOLS = [
 		name: "Cortex",
 		line: "Subdomain search",
 		text: "Finds the subdomains of a domain, with many techniques at once.",
-		stage: "Open source · v1.0.0",
+		stage: "Open source · v1.0.1",
 		href: "https://github.com/rivetron/cortex",
 	},
 	{
@@ -35,7 +35,7 @@ export const TOOLS = [
 		name: "Slate",
 		line: "Slides",
 		text: "Tells a story from the terminal, one slide at a time.",
-		stage: "Open source · v1.0.0",
+		stage: "Open source · v1.0.1",
 		href: "https://github.com/rivetron/slate",
 	},
 	{
@@ -43,7 +43,7 @@ export const TOOLS = [
 		name: "Tether",
 		line: "Short links",
 		text: "Turns long addresses into short ones that are easy to remember.",
-		stage: "Open source · v1.0.0",
+		stage: "Open source · v1.0.1",
 		href: "https://github.com/rivetron/tether",
 	},
 ];

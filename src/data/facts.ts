@@ -24,9 +24,9 @@ const FACTS: { title: string; items: string[] }[] = [
 	{
 		title: "Tools",
 		items: [
-			"Cortex: finds the subdomains of a domain, for security work. Go, v1.0.0",
-			"Slate: shows slides in the terminal. Go, v1.0.0",
-			"Tether: a service for short links. Go, v1.0.0",
+			"Cortex: finds the subdomains of a domain, for security work. Go, v1.0.1",
+			"Slate: shows slides in the terminal. Go, v1.0.1",
+			"Tether: a service for short links. Go, v1.0.1",
 		],
 	},
 	{
