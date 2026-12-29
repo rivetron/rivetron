@@ -9,9 +9,9 @@ const LINKS = [
 	{
 		title: "Site",
 		links: [
-			{ href: "#products", label: "Products" },
-			{ href: "#projects", label: "What we build" },
-			{ href: "#contribute", label: "Contribute" },
+			{ href: "/#products", label: "Products" },
+			{ href: "/#projects", label: "What we build" },
+			{ href: "/#contribute", label: "Contribute" },
 		],
 	},
 	{
