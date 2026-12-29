@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rivetron.github.io">Website</a> •
+  <a href="https://rivetron.dev">Website</a> •
   <a href="https://github.com/rivetron">GitHub</a> •
   <a href="#contributing">Contribute</a>
 </p>
@@ -24,7 +24,7 @@ Rivetron is a space dedicated to building tools, systems, and experiences that e
 
 - Email: [team@rivetron.dev](mailto:team@rivetron.dev)
 - GitHub Organization: [@rivetron](https://github.com/rivetron)
-- Website: [rivetron.github.io](https://rivetron.github.io)
+- Website: [rivetron.dev](https://rivetron.dev)
 
 ---
 
