@@ -18,6 +18,7 @@ const LINKS = [
 		title: "Elsewhere",
 		links: [
 			{ href: DATA.repositories, label: "Repositories" },
+			{ href: `mailto:${DATA.email}`, label: DATA.email },
 			{ href: "/llms.txt", label: "Hey AI, learn about us" },
 		],
 	},
