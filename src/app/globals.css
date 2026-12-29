@@ -54,13 +54,13 @@
 		color-scheme: light;
 	}
 
-	/* Ink: the ember base taken down to near-black */
+	/* Ink: the ember base, the same brown as the tile in public/logo.svg */
 	.dark {
-		--background: 20 36% 8%;
+		--background: 20 46% 14%;
 		--foreground: 38 30% 93%;
-		--card: 20 32% 11%;
-		--muted-foreground: 32 12% 64%;
-		--border: 20 24% 20%;
+		--card: 20 40% 18%;
+		--muted-foreground: 32 16% 72%;
+		--border: 20 30% 27%;
 		--ring: 38 30% 93%;
 		--emphasis: var(--ember);
 		color-scheme: dark;

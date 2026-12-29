@@ -47,7 +47,7 @@ const geistPixel = localFont({
 export const viewport: Viewport = {
 	themeColor: [
 		{ media: "(prefers-color-scheme: light)", color: "#f2eee7" },
-		{ media: "(prefers-color-scheme: dark)", color: "#1c120d" },
+		{ media: "(prefers-color-scheme: dark)", color: "#341e13" },
 	],
 };
 
