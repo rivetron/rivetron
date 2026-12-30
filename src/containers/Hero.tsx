@@ -2,27 +2,28 @@
 
 import { useEffect, useRef } from "react";
 import { Headline } from "@/components/animated/Headline";
-import { RivetStack, type RivetStackHandle } from "@/components/animated/RivetStack";
 import { Strata, type StrataHandle } from "@/components/animated/Strata";
 import { Arrow } from "@/components/icons/Arrow";
+import { LINE } from "@/components/machines/line";
+import { Machine, type MachineHandle } from "@/components/machines/Machine";
 import { DATA } from "@/data/data";
 
-// "Build deeper" on the surface, "Impact stronger" at the bottom, and the riveted stack standing
-// in the ground between them. Driving the rivets shakes the layers.
+// "Build deeper" on the surface, "Impact stronger" at the bottom, and the hammer that
+// rivets the plates together standing between them. Asking for a blow shakes the ground.
 export function Hero() {
 	const section = useRef<HTMLElement>(null);
 	const surface = useRef<HTMLSpanElement>(null);
 	const depth = useRef<HTMLSpanElement>(null);
-	const stackBox = useRef<HTMLDivElement>(null);
-	const stack = useRef<RivetStackHandle>(null);
+	const machineBox = useRef<HTMLDivElement>(null);
+	const machine = useRef<MachineHandle>(null);
 	const strata = useRef<StrataHandle>(null);
 
-	// A pointer shortcut only: the stack itself is the button for keyboards and screen readers
+	// A pointer shortcut only: the machine itself is the button for keyboards and screen readers
 	useEffect(() => {
 		const el = section.current;
 		if (!el) return;
 		const onClick = (event: MouseEvent) => {
-			if (!(event.target as Element).closest("a, button")) stack.current?.rivet();
+			if (!(event.target as Element).closest("a, button")) machine.current?.drive();
 		};
 		el.addEventListener("click", onClick);
 		return () => el.removeEventListener("click", onClick);
@@ -34,7 +35,7 @@ export function Hero() {
 			ref={section}
 			className="relative cursor-pointer overflow-hidden bg-linear-to-b from-background from-28% via-ember via-40% to-foreground to-52%"
 		>
-			<Strata ref={strata} top={surface} bottom={depth} origin={stackBox} />
+			<Strata ref={strata} top={surface} bottom={depth} origin={machineBox} />
 
 			<div className="page relative pt-[clamp(7rem,12vw,10rem)] pb-[clamp(2rem,4vw,3rem)]">
 				<p className="label">{DATA.subtitle} · Riveted together</p>
@@ -44,7 +45,7 @@ export function Hero() {
 					</span>
 					<span
 						ref={depth}
-						className="inv mt-[26rem] block text-[0.8em] [--emphasis:var(--foreground)] md:mt-[clamp(9rem,21vw,17rem)]"
+						className="inv mt-[26rem] block text-[0.8em] md:mt-[clamp(9rem,21vw,17rem)]"
 					>
 						<Headline as="span" text="*Impact stronger.*" immediate className="block" />
 					</span>
@@ -52,8 +53,8 @@ export function Hero() {
 
 				<div className="inv text-foreground">
 					<p className="lead mt-5 max-w-[24em] opacity-85 md:max-w-[18em]">
-						Rivetron crafts open-source tools and systems built to hold — every layer riveted into
-						place for developers and businesses.
+						Rivetron makes products and open-source tools that are built to hold, with every layer
+						riveted into place.
 					</p>
 					<div className="mt-7 flex flex-wrap gap-3">
 						<a href="#projects" className="pill">
@@ -69,17 +70,18 @@ export function Hero() {
 							</span>
 						</a>
 					</div>
-					<p className="label mt-7">Click to drive the rivets</p>
+					<p className="label mt-7">Click to strike the next plate</p>
 				</div>
 
 				<div
-					ref={stackBox}
+					ref={machineBox}
 					className="absolute top-[calc(9.4rem+max(2.9rem,9.9vw))] left-1/2 w-[23.5rem] max-w-full -translate-x-1/2 md:top-auto md:right-[clamp(0rem,2.5vw,2.5rem)] md:bottom-[clamp(2rem,7vw,6rem)] md:left-auto md:w-[clamp(19rem,45vw,36rem)] md:translate-x-0"
 				>
-					<RivetStack
-						ref={stack}
+					<Machine
+						ref={machine}
+						model={LINE}
 						onHit={() => strata.current?.strike()}
-						className="block w-full rounded-card"
+						className="inv block w-full rounded-card"
 					/>
 				</div>
 			</div>
