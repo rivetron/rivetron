@@ -1,0 +1,145 @@
+/* The machine in Rivetron's paper, ink and copper. The machine stands half on paper and half on
+   ink in both themes, so it keeps one set of colours. */
+@layer components {
+	.machine {
+		--anatomy-paper: #f1e9db;
+		--anatomy-top: #fbf6ec;
+		--anatomy-shade-0: #bfae95;
+		--anatomy-shade-1: #cdbda5;
+		--anatomy-shade-2: #dccfba;
+		--anatomy-shade-3: #e9dfce;
+		--anatomy-hi: #341e13;
+		--anatomy-mid: #6d5442;
+		--anatomy-lo: #a08b75;
+		--anatomy-faint: #c0ae97;
+		--anatomy-dot: #341e13;
+		--anatomy-weight: 1px;
+	}
+	.machine .copper {
+		--anatomy-paper: #ca752b;
+		--anatomy-top: #dd8f49;
+		--anatomy-shade-0: #8a4a17;
+		--anatomy-shade-1: #a0571c;
+		--anatomy-shade-2: #b5631f;
+		--anatomy-shade-3: #ca752b;
+		--anatomy-hi: #341e13;
+		--anatomy-mid: #4e2a12;
+		--anatomy-lo: #7f4416;
+		--anatomy-faint: #f0ac6c;
+	}
+	.machine .ink {
+		--anatomy-paper: #4a2d1e;
+		--anatomy-top: #5b3a28;
+		--anatomy-shade-0: #2c1910;
+		--anatomy-shade-1: #352014;
+		--anatomy-shade-2: #402619;
+		--anatomy-shade-3: #4a2d1e;
+		--anatomy-hi: #1d0f08;
+		--anatomy-mid: #1d0f08;
+		--anatomy-lo: #7d5a43;
+		--anatomy-faint: #8a654c;
+	}
+	.machine .violet {
+		--anatomy-paper: #6f32d2;
+		--anatomy-top: #8b4df0;
+		--anatomy-shade-0: #43208a;
+		--anatomy-shade-1: #4f25a0;
+		--anatomy-shade-2: #5f2bb8;
+		--anatomy-shade-3: #6f32d2;
+		--anatomy-hi: #1f1230;
+		--anatomy-mid: #35127a;
+		--anatomy-lo: #4a1f9c;
+		--anatomy-faint: #b28ff5;
+	}
+	.machine svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+	.machine svg :is(path, circle, ellipse) {
+		vector-effect: non-scaling-stroke;
+	}
+	.machine .iso-fill {
+		fill: var(--anatomy-paper);
+	}
+	.machine .iso-top {
+		fill: var(--anatomy-top);
+	}
+	.machine .iso-shade[data-shade="0"] {
+		fill: var(--anatomy-shade-0);
+	}
+	.machine .iso-shade[data-shade="1"] {
+		fill: var(--anatomy-shade-1);
+	}
+	.machine .iso-shade[data-shade="2"] {
+		fill: var(--anatomy-shade-2);
+	}
+	.machine .iso-shade[data-shade="3"] {
+		fill: var(--anatomy-shade-3);
+	}
+	.machine .iso-line {
+		fill: none;
+		stroke: var(--anatomy-lo);
+		stroke-width: var(--anatomy-weight);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.machine .iso-line[data-tone="hi"] {
+		stroke: var(--anatomy-hi);
+	}
+	.machine .iso-line[data-tone="mid"] {
+		stroke: var(--anatomy-mid);
+	}
+	.machine .iso-line[data-tone="faint"] {
+		stroke: var(--anatomy-faint);
+	}
+	.machine .iso-dots circle {
+		fill: var(--anatomy-dot);
+	}
+	.machine .iso-halo {
+		fill: #120803;
+		opacity: 0.45;
+		filter: blur(12px);
+	}
+	.machine .iso-face-text {
+		fill: var(--anatomy-hi);
+		font-family: var(--font-pixel);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	.machine .hole {
+		fill: #1d0f08;
+		stroke: var(--anatomy-mid);
+		stroke-width: 1px;
+	}
+	.machine .dome {
+		fill: url(#machine-dome);
+		stroke: #4e2a12;
+		stroke-width: 0.8px;
+	}
+	.machine .rim,
+	.machine .rim-face {
+		fill: #ca752b;
+		stroke: #341e13;
+		stroke-width: 1px;
+	}
+	.machine .rim-face {
+		fill: #dd8f49;
+	}
+	.machine .rim-fill {
+		fill: #a0571c;
+	}
+	.machine .iso-line.roller {
+		stroke: #dd8f49;
+	}
+	.machine .mark-violet {
+		fill: #e6d9ff;
+	}
+	.machine :is(.mark-copper, .mark-paper) {
+		fill: #341e13;
+	}
+	.machine .mark-ink {
+		fill: #e8a260;
+	}
+}
