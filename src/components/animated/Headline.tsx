@@ -25,8 +25,9 @@ export function Headline({ text, as: Tag = "h2", className = "", immediate = fal
 		<Tag
 			className={`display ${immediate ? "rise-now" : ""} ${className}`}
 			data-reveal={immediate ? undefined : ""}
-			aria-label={text.replaceAll("*", "")}
 		>
+			{/* Read as one phrase, not word by word */}
+			<span className="sr-only">{text.replaceAll("*", "")}</span>
 			{words.map(({ word, em }, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: static words, and one can repeat
 				<span key={`${i}-${word}`} aria-hidden="true">
