@@ -402,3 +402,20 @@ html.js [data-reveal][data-in] {
 		transform: translateX(-100%);
 	}
 }
+
+/* ─── Rivetron's own details ──────────────────────────────────────
+   The edges between sections are drawn in components/animated/PixelEdge.tsx. */
+@layer components {
+	/* The layers in the terminal card (components/PixelLayers.tsx) stack up one after the other */
+	.stack path {
+		transition: translate 0.6s steps(8) calc(var(--i) * 160ms + 0.2s);
+	}
+	html.js [data-reveal]:not([data-in]) .stack path {
+		translate: 0 100%;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.stack path {
+			transition: none;
+		}
+	}
+}
