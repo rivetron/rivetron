@@ -1,8 +1,8 @@
 import "./globals.css";
 
-import { GeistPixelSquare } from "geist/font/pixel";
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Geist_Mono, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 
 import { Reveal } from "@/components/animated/Reveal";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
@@ -32,6 +32,15 @@ const geistMono = Geist_Mono({
 	subsets: ["latin"],
 	variable: "--font-geist-mono",
 	display: "swap",
+});
+
+// Straight from the file: "geist/font/pixel" would make the page load all five pixel faces
+const geistPixel = localFont({
+	src: "../../node_modules/geist/dist/fonts/geist-pixel/GeistPixel-Square.woff2",
+	variable: "--font-geist-pixel-square",
+	weight: "500",
+	display: "swap",
+	adjustFontFallback: false,
 });
 
 export const viewport: Viewport = {
@@ -81,12 +90,7 @@ export default function RootLayout({
 			lang="en"
 			id="top"
 			suppressHydrationWarning
-			className={cx(
-				manrope.variable,
-				dmSans.variable,
-				geistMono.variable,
-				GeistPixelSquare.variable
-			)}
+			className={cx(manrope.variable, dmSans.variable, geistMono.variable, geistPixel.variable)}
 		>
 			<head>
 				<script
