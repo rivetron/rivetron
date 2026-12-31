@@ -16,7 +16,7 @@ type Props = {
 	origin: RefObject<HTMLElement | null>;
 };
 
-type Rgb = [number, number, number];
+export type Rgb = [number, number, number];
 
 // 8×8 Bayer matrix: the order in which pixels flip from one layer's colour to the next
 const BAYER = [
@@ -44,7 +44,7 @@ function hslToRgb(token: string): Rgb {
 }
 
 // Five layers from the theme's paper, through ember, to its ink
-function readPalette(el: HTMLElement): Rgb[] {
+export function readPalette(el: HTMLElement): Rgb[] {
 	const styles = getComputedStyle(el);
 	const read = (token: string) => hslToRgb(styles.getPropertyValue(token));
 	const paper = read("--background");
