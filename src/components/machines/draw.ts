@@ -13,7 +13,7 @@ export type Model = {
 	};
 };
 
-export type Look = "copper" | "ink" | "paper" | "violet" | undefined;
+export type Look = "copper" | "ink" | "lime" | "paper" | "violet" | undefined;
 
 export const smooth = (t: number) => t * t * (3 - 2 * t);
 export const box = (x: number, y: number, w: number, d: number, r = 2): k.Plan => ({

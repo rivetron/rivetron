@@ -1,8 +1,8 @@
 import { DATA } from "@/data/data";
-import { TOOLS } from "@/data/products";
+import { TOOLS, VOWTRO } from "@/data/products";
 
 /** When someone last read these facts against the repositories. */
-const FACTS_DATE = "28 December 2026";
+const FACTS_DATE = "31 December 2026";
 
 /**
  * What Rivetron is, in plain facts. /llms.txt and the question we suggest are both made from this
@@ -19,7 +19,17 @@ const FACTS: { title: string; items: string[] }[] = [
 	},
 	{
 		title: "Vowtro",
-		items: ["Vowtro, also written VTO-02: the next product. It is coming soon and is not out yet"],
+		items: [
+			"Vowtro, also written VTO-02: privacy software that a company runs on its own server. It finds personal data, runs consent and deletion requests, and checks that deleted data stays gone",
+			"Its code is public under the GNU AGPL, version 3, with a few paid parts under a commercial licence",
+			"It is tested against a pretend company. No real customer uses it yet, and no lawyer or auditor has reviewed it",
+		],
+	},
+	{
+		title: "Proofload",
+		items: [
+			"Proofload, also written PFL-03: the next product. It is coming soon and is not out yet",
+		],
 	},
 	{
 		title: "Tools",
@@ -46,6 +56,8 @@ const LINKS = [
 	["Email", `mailto:${DATA.email}`],
 	["GitHub organisation", DATA.github],
 	["All repositories", DATA.repositories],
+	[VOWTRO.name, VOWTRO.href],
+	[`${VOWTRO.name}, source code`, `${DATA.github}/vowtro`],
 	...TOOLS.map((tool) => [`${tool.name}, source code`, tool.href]),
 ];
 

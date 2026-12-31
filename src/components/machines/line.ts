@@ -1,5 +1,5 @@
 import { LOGO_MARK } from "@/components/icons/logoMark";
-import { FLAGSHIP } from "@/data/products";
+import { PROOFLOAD, VOWTRO } from "@/data/products";
 import { box, DEFS, type Look, type Model, part, parts, smooth, tools } from "./draw";
 import * as k from "./iso-kit";
 
@@ -14,7 +14,14 @@ const SIZE = 44;
 const IN = -102;
 const OUT = 92;
 const RAM_UP = 104;
-const ITEMS: Look[] = ["violet", "copper", "paper", "ink", "copper", "paper"];
+// One plate for each name
+const MARKS = {
+	violet: { path: VOWTRO.mark, size: 28 },
+	lime: { path: PROOFLOAD.mark, size: 26 },
+	copper: { path: LOGO_MARK, size: 24 },
+} satisfies Partial<Record<NonNullable<Look>, { path: string; size: number }>>;
+// In the order they leave. The third is struck first, so it goes Rivetron, Vowtro, Proofload
+const ITEMS = ["violet", "lime", "copper", "violet", "lime", "copper"] as const;
 
 const P = k.fitProjection(
 	[...k.boxCorners(BENCH, -23, 0), ...k.boxCorners(box(-32, -84, 64, 36), 0, 214)],
@@ -110,13 +117,12 @@ const mouth: k.Point3[] = [
 	[IN, -27, BELT + 25],
 ];
 
-function item(look: Look) {
+function item(look: keyof typeof MARKS) {
 	const half = SIZE / 2;
 	const plan = box(-half, -half, SIZE, SIZE, 5);
 	const holes: k.Plane[] = k.corners(plan, 8);
-	const mark = look === "violet" ? FLAGSHIP.mark : LOGO_MARK;
-	// Rivetron's mark fills more of its box, so it is drawn smaller to stay clear of the rivets
-	const size = look === "violet" ? 30 : 24;
+	// Each size keeps the mark clear of the rivets
+	const { path, size } = MARKS[look];
 	// Two loose plates before the blow, one riveted plate after it
 	const raw =
 		t.solid(t.slab(plan, BELT + 1, 7, 5, 0.6), "mid", look) +
@@ -124,7 +130,7 @@ function item(look: Look) {
 		`<path class="hole" d="${holes.map(([x, y]) => k.ring(x, y, 2.6, BELT + 18, P, 16)).join("")}"/>`;
 	const made =
 		t.solid(t.slab(plan, BELT + 1, 12, 5, 0.8), "hi", look, t.seam(plan, BELT + 7, 5, "mid")) +
-		`<g transform="${k.topMatrix([-size / 2, -size / 2], BELT + 13, P)}"><path class="mark-${look}" transform="scale(${size / 200})" d="${mark}"/></g>` +
+		`<g transform="${k.topMatrix([-size / 2, -size / 2], BELT + 13, P)}"><path class="mark-${look}" transform="scale(${size / 200})" d="${path}"/></g>` +
 		holes.map(([x, y]) => t.dome([x, y, BELT + 13], 3.4)).join("");
 	return `<g data-part="item"><g data-part="raw">${raw}</g><g data-part="made">${made}</g></g>`;
 }
@@ -153,7 +159,7 @@ export const LINE: Model = {
 		belt(),
 		housing(IN - 48, 48, true),
 		t.sweep("line-mouth", mouth, [300, 0, 0]),
-		`<g data-part="items" clip-path="url(#line-mouth)">${ITEMS.map(item).join("")}</g>`,
+		`<g data-part="items" clip-path="url(#line-mouth)">${ITEMS.map(item).reverse().join("")}</g>`,
 		part("ram", ram()),
 		arm(),
 		housing(OUT, 58, false),
@@ -162,15 +168,16 @@ export const LINE: Model = {
 		const [ramEl, itemsEl, slats, pins, spokes] = ["ram", "items", "slats", "pins", "spokes"].map(
 			(name) => parts(svg, name)[0]
 		);
-		// The third one starts under the hammer, and those past it are finished
-		const items = parts(svg, "item").map((el, i) => ({
-			el,
-			raw: el.children[0],
-			made: el.children[1],
-			slot: 2 - i,
-			done: i < 2,
-		}));
-		for (const { el } of items) itemsEl.prepend(el);
+		// Drawn from the back, so the last one is the first to leave. The third one starts under the hammer, and those past it are finished
+		const items = parts(svg, "item")
+			.reverse()
+			.map((el, i) => ({
+				el,
+				raw: el.children[0],
+				made: el.children[1],
+				slot: 2 - i,
+				done: i < 2,
+			}));
 		let stage: Stage = "drop";
 		let clock = 0;
 		let count = 0;

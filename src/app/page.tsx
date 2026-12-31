@@ -54,7 +54,7 @@ const FEATURES = [
 ] as const;
 
 const STATS = [
-	{ value: "8", label: "Open-source projects" },
+	{ value: "9", label: "Open-source projects" },
 	{ value: "∞", label: "Layers Deep" },
 	{ value: "0", label: "Barriers" },
 ];

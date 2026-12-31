@@ -51,6 +51,18 @@
 		--anatomy-lo: #4a1f9c;
 		--anatomy-faint: #b28ff5;
 	}
+	.machine .lime {
+		--anatomy-paper: #aed422;
+		--anatomy-top: #c6f135;
+		--anatomy-shade-0: #5f7a0c;
+		--anatomy-shade-1: #7a9a12;
+		--anatomy-shade-2: #95b81a;
+		--anatomy-shade-3: #aed422;
+		--anatomy-hi: #16210f;
+		--anatomy-mid: #4b6407;
+		--anatomy-lo: #6d8b10;
+		--anatomy-faint: #e2fa8c;
+	}
 	.machine svg {
 		display: block;
 		width: 100%;
@@ -136,10 +148,10 @@
 	.machine .mark-violet {
 		fill: #e6d9ff;
 	}
-	.machine :is(.mark-copper, .mark-paper) {
-		fill: #341e13;
+	.machine .mark-lime {
+		fill: #16210f;
 	}
-	.machine .mark-ink {
-		fill: #e8a260;
+	.machine .mark-copper {
+		fill: #341e13;
 	}
 }
