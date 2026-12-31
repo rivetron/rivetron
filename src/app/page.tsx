@@ -2,6 +2,7 @@ import { Headline } from "@/components/animated/Headline";
 import { Arrow } from "@/components/icons/Arrow";
 import { BookIcon, CodeIcon, GlobeIcon, ToolsIcon } from "@/components/icons/Icons";
 import { Hero } from "@/containers/Hero";
+import { Products } from "@/containers/Products";
 import { DATA } from "@/data/data";
 
 const ROLES = [
@@ -108,6 +109,8 @@ export default function Home() {
 					</ul>
 				))}
 			</div>
+
+			<Products />
 
 			{/* ── Roles ── */}
 			<section id="contribute" className="page py-[clamp(4rem,9vw,8rem)]">

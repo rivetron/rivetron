@@ -57,8 +57,8 @@ export function Hero() {
 						riveted into place.
 					</p>
 					<div className="mt-7 flex flex-wrap gap-3">
-						<a href="#projects" className="pill">
-							Explore projects
+						<a href="#products" className="pill">
+							Explore products
 							<span className="disc">
 								<Arrow direction="down" />
 							</span>
