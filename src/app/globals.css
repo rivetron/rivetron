@@ -175,15 +175,6 @@ html.js [data-reveal][data-in] {
 		color: hsl(var(--muted-foreground));
 	}
 
-	.kicker {
-		display: flex;
-		justify-content: space-between;
-		gap: 0.75rem;
-		flex-wrap: wrap;
-		border-top: 1px solid hsl(var(--border));
-		padding-top: 0.75rem;
-	}
-
 	/* Pill on ink with an arrow disc; the disc turns 45° on hover */
 	.pill {
 		display: inline-flex;
