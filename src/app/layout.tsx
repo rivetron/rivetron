@@ -51,6 +51,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+	metadataBase: new URL(DATA.url),
 	title: {
 		default: DATA.name,
 		template: `%s | ${DATA.name}`,
@@ -63,6 +64,8 @@ export const metadata: Metadata = {
 		locale: "en_US",
 		type: "website",
 	},
+	// The picture is app/opengraph-image.png
+	twitter: { card: "summary_large_image" },
 	robots: {
 		index: true,
 		follow: true,
