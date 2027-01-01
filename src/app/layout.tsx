@@ -5,6 +5,7 @@ import { DM_Sans, Geist_Mono, Manrope } from "next/font/google";
 import localFont from "next/font/local";
 
 import { Reveal } from "@/components/animated/Reveal";
+import { ConsoleNote } from "@/components/ConsoleNote";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 import { Footer } from "@/containers/Footer";
@@ -107,6 +108,7 @@ export default function RootLayout({
 					<main>{children}</main>
 					<Footer />
 					<Reveal />
+					<ConsoleNote />
 				</ThemeProvider>
 			</body>
 		</html>
