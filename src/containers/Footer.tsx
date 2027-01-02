@@ -2,6 +2,7 @@ import { AskAi } from "@/components/AskAi";
 import { Headline } from "@/components/animated/Headline";
 import { PixelEdge } from "@/components/animated/PixelEdge";
 import { Arrow } from "@/components/icons/Arrow";
+import { Year } from "@/components/Year";
 import { Brand } from "@/containers/Brand";
 import { DATA } from "@/data/data";
 
@@ -84,7 +85,7 @@ export function Footer() {
 					<div className="flex flex-wrap items-center justify-between gap-6 border-t border-border py-8">
 						<Brand />
 						<p className="label">
-							© {new Date().getFullYear()} Rivetron · {DATA.subtitle}
+							© <Year built={new Date().getFullYear()} /> Rivetron · {DATA.subtitle}
 						</p>
 					</div>
 				</div>
