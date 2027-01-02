@@ -26,6 +26,12 @@ Rivetron is a space dedicated to building tools, systems, and experiences that e
 - GitHub Organization: [@rivetron](https://github.com/rivetron)
 - Website: [rivetron.dev](https://rivetron.dev)
 
+## 📜 Licence
+
+This website is under the MIT licence: [LICENSE.md](LICENSE.md). Each product and project has its own licence in its repository.
+
+© Rivetron
+
 ---
 
 <p align="center">
