@@ -1,5 +1,5 @@
 import { LOGO_MARK } from "@/components/icons/logoMark";
-import { PROOFLOAD, VOWTRO } from "@/data/products";
+import { PROVOLD, VOWTRO } from "@/data/products";
 import { box, DEFS, type Look, type Model, part, parts, smooth, tools } from "./draw";
 import * as k from "./iso-kit";
 
@@ -17,10 +17,10 @@ const RAM_UP = 104;
 // One plate for each name
 const MARKS = {
 	violet: { path: VOWTRO.mark, size: 28 },
-	lime: { path: PROOFLOAD.mark, size: 26 },
+	lime: { path: PROVOLD.mark, size: 26 },
 	copper: { path: LOGO_MARK, size: 24 },
 } satisfies Partial<Record<NonNullable<Look>, { path: string; size: number }>>;
-// In the order they leave. The third is struck first, so it goes Rivetron, Vowtro, Proofload
+// In the order they leave. The third is struck first, so it goes Rivetron, Vowtro, Provold
 const ITEMS = ["violet", "lime", "copper", "violet", "lime", "copper"] as const;
 
 const P = k.fitProjection(

@@ -1,8 +1,8 @@
 import { DATA } from "@/data/data";
-import { TOOLS, VOWTRO } from "@/data/products";
+import { PROVOLD, TOOLS, VOWTRO } from "@/data/products";
 
 /** When someone last read these facts against the repositories. */
-const FACTS_DATE = "31 December 2026";
+const FACTS_DATE = "2 January 2027";
 
 /**
  * What Rivetron is, in plain facts. /llms.txt and the question we suggest are both made from this
@@ -26,9 +26,11 @@ const FACTS: { title: string; items: string[] }[] = [
 		],
 	},
 	{
-		title: "Proofload",
+		title: "Provold",
 		items: [
-			"Proofload, also written PFL-03: the next product. It is coming soon and is not out yet",
+			"Provold, also written PVD-03: security testing software that a company runs on its own server. It checks the websites, APIs and internal machines the company owns, shows how it knows, and tests again to prove the fix",
+			"It has a community edition under the GNU AGPL, version 3, and a commercial one",
+			"It is tested against a pretend shop and a pretend stock room. No real customer uses it yet, and nobody outside has tested its security",
 		],
 	},
 	{
@@ -58,6 +60,7 @@ const LINKS = [
 	["All repositories", DATA.repositories],
 	[VOWTRO.name, VOWTRO.href],
 	[`${VOWTRO.name}, source code`, `${DATA.github}/vowtro`],
+	[PROVOLD.name, PROVOLD.href],
 	...TOOLS.map((tool) => [`${tool.name}, source code`, tool.href]),
 ];
 

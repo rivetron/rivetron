@@ -6,9 +6,9 @@ export type Product = {
 	code: string;
 	name: string;
 	line: string;
-	text?: string;
-	stage?: string;
-	href?: string;
+	text: string;
+	stage: string;
+	href: string;
 	/** The mark on its own, in a 200×200 box */
 	mark: string;
 	/** Re-tones the card, as "H S% L%" tokens */
@@ -36,11 +36,13 @@ export const VOWTRO = {
 	} as CSSProperties,
 } satisfies Product;
 
-/** Not out yet, so its card only says that it is coming */
-export const PROOFLOAD = {
-	code: "PFL-03",
-	name: "Proofload",
-	line: "Coming *soon.*",
+export const PROVOLD = {
+	code: "PVD-03",
+	name: "Provold",
+	line: "Don’t say fixed. *Prove it holds.*",
+	text: "Checks the websites, APIs and internal machines you own, shows how it knows, and proves the fix. It runs on your own server.",
+	stage: "Now live · AGPL-3.0",
+	href: "https://provold.rivetron.dev",
 	mark: "M82 26V130A44 44 0 0 1 38 174V70A44 44 0 0 1 82 26ZM92 26H110A52 52 0 0 1 162 78H144A52 52 0 0 1 92 26ZM140 88H162A48 48 0 0 1 114 136H92A48 48 0 0 1 140 88Z",
 	look: {
 		"--background": "97 38% 9.4%",
@@ -50,6 +52,8 @@ export const PROOFLOAD = {
 		"--border": "95 22% 24%",
 		"--ring": "67 31% 94%",
 		"--emphasis": "74 87% 58%",
+		"--ember": "74 87% 58%",
+		"--on-ember": "97 38% 9.4%",
 	} as CSSProperties,
 } satisfies Product;
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Headline } from "@/components/animated/Headline";
 import { Arrow } from "@/components/icons/Arrow";
-import { PROOFLOAD, type Product, TOOLS, VOWTRO } from "@/data/products";
+import { PROVOLD, type Product, TOOLS, VOWTRO } from "@/data/products";
 
 /** Vowtro's own picture, a dial that fades in squares. Drawn here once, as one path per tone. */
 const TONES = ["#6f32d2", "#8b4df0", "#b28ff5"];
@@ -34,7 +34,7 @@ function Dial() {
 	);
 }
 
-/** Proofload's own picture, a row of lock pins. The ones that line up are open and show lime. */
+/** Provold's own picture, a row of lock pins. The ones that line up are open and show lime. */
 const PINS = [9, 7, 6, 8, 10, 7, 8, 8, 8, 8, 6, 9, 7].map((height, i) => ({
 	x: i * 4,
 	y: 20 - height,
@@ -43,20 +43,22 @@ const PINS = [9, 7, 6, 8, 10, 7, 8, 8, 8, 8, 6, 9, 7].map((height, i) => ({
 
 function Pins() {
 	return (
-		<svg
-			viewBox="0 0 51 20"
-			aria-hidden="true"
-			shapeRendering="crispEdges"
-			className="absolute inset-x-0 bottom-0 -z-10 w-full"
-		>
-			{PINS.map(({ x, y, open }) => (
-				<g key={x}>
-					<path d={`M${x} ${y - 6}h3v5h-3z`} fill="#46573a" />
-					<path d={`M${x} ${y}h3V20h-3z`} fill="#f4f5ec" />
-					{open && <path d={`M${x} ${y - 1}h3v1h-3z`} fill="#c6f135" />}
-				</g>
-			))}
-		</svg>
+		<div className="order-last -mx-[clamp(1.25rem,2.6vw,2rem)] mt-7 -mb-[clamp(1.25rem,2.6vw,2rem)]">
+			<svg
+				viewBox="0 4 51 12"
+				aria-hidden="true"
+				shapeRendering="crispEdges"
+				className="block w-full"
+			>
+				{PINS.map(({ x, y, open }) => (
+					<g key={x}>
+						<path d={`M${x} ${y - 6}h3v5h-3z`} fill="#46573a" />
+						<path d={`M${x} ${y}h3V20h-3z`} fill="#f4f5ec" />
+						{open && <path d={`M${x} ${y - 1}h3v1h-3z`} fill="#c6f135" />}
+					</g>
+				))}
+			</svg>
+		</div>
 	);
 }
 
@@ -84,18 +86,16 @@ function ProductCard({ product, children }: { product: Product; children: ReactN
 				text={line}
 				className="mt-[clamp(2.5rem,6vw,4.5rem)] max-w-[9em] text-[clamp(2rem,4vw,3.25rem)]"
 			/>
-			{text && <p className="mt-5 max-w-[36ch] leading-relaxed text-foreground/85">{text}</p>}
-			{href && (
-				<div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
-					<a href={href} target="_blank" rel="noopener noreferrer" className="pill">
-						Visit {name}
-						<span className="disc">
-							<Arrow />
-						</span>
-					</a>
-					{stage && <span className="label text-foreground!">{stage}</span>}
-				</div>
-			)}
+			<p className="mt-5 max-w-[36ch] leading-relaxed text-foreground/85">{text}</p>
+			<div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
+				<a href={href} target="_blank" rel="noopener noreferrer" className="pill">
+					Visit {name}
+					<span className="disc">
+						<Arrow />
+					</span>
+				</a>
+				<span className="label text-foreground!">{stage}</span>
+			</div>
 		</article>
 	);
 }
@@ -115,7 +115,7 @@ export function Products() {
 				<ProductCard product={VOWTRO}>
 					<Dial />
 				</ProductCard>
-				<ProductCard product={PROOFLOAD}>
+				<ProductCard product={PROVOLD}>
 					<Pins />
 				</ProductCard>
 				<ul className="frame grid md:grid-cols-3 lg:col-span-2">
